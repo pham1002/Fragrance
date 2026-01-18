@@ -1,0 +1,151 @@
+Accuracy Improvement Guide
+
+Project Overview
+
+Fragrance AI is an AI-powered molecular scent prediction application that predicts fragrance characteristics from chemical structures. The system analyzes SMILES notation input and identifies odor profiles across 20+ categories (floral, woody, citrus, fruity, spicy, etc.)
+
+Current Model: Fingerprint-based similarity prediction using RDKit molecular fingerprints with Tanimoto similarity
+
+Current Approach: Compares input molecules against a curated database of ~30 known fragrance molecules using fingerprint similarity + functional group pattern matching
+
+
+How to Improve Accuracy
+Overview of Strategies
+
+Strategy 
+Difficulty 
+Time Required
+Training Needed
+Expand Reference Database
+Easy 
+1-2 weeks
+ No 
+Improve Feature Engineering
+Medium 
+1-2 weeks 
+ No 
+Machine Learning Model
+Hard 
+ 2-4 weeks 
+ Yes  
+ Graph Neural Network
+ Very Hard
+4-8 weeks
+ Yes  
+
+
+
+
+Strategy 1: Expand Reference Database (No Training Needed)
+
+The easiest way to improve accuracy is expanding the curated fragrance molecule database from ~30 to 1000+ molecules.
+
+Data Sources:
+- GoodScents Company Database (Free)
+- Pyrfume Dataset (Free, academic)
+- Leffingwell & Associates (Commercial)
+- Sigma-Aldrich Flavors & Fragrances catalog
+
+
+Strategy 2: Improve Feature Engineering (No Training Needed)
+
+
+Feature Type
+Current
+Improvement 
+Molecular Fingerprints
+Morgan (2048 bit)
+MACCS + ECFP4 combined
+Functional Groups
+Basic pattern matching
+RDKit substructure search 
+Physicochemical
+Not used
+LogP, PSA, HBD, HBA
+3D Descriptors
+Not used
+Molecular shape, conformers
+
+
+
+
+Strategy 3: Train ML Classifier (Training Required)
+
+Replace similarity matching with a trained classifier on labeled odor data.
+
+Requirements
+
+GPU with 8GB+ memory (or Google Colab)
+Labeled dataset of molecule-odor pairs
+2-4 weeks of time
+
+
+Recommended Datasets:
+
+1. Pyrfume (Free)
+   - Curated collection of olfaction datasets
+   - ~5000 molecules with odor labels
+   - Website: https://pyrfume.org/
+
+2. GoodScents (Free for research)
+   - Extensive fragrance compound database
+   - Odor descriptors and categories
+
+3. Leffingwell PMP (Commercial)
+   - Professional perfumery database
+   - High-quality odor descriptors
+
+
+Recommended Architecture
+
+Random Forest or Gradient Boosting on molecular fingerprints:
+
+Input: Combined fingerprint vector (ECFP4 + MACCS)
+Multi-label classification for odor categories
+Feature importance analysis for interpretability
+
+Training Configuration
+
+Multi-label: Binary Relevance or Classifier Chains
+Cross-validation: 5-fold stratified
+Metrics: Hamming loss, subset accuracy, F1-score
+
+
+Strategy 4: Graph Neural Network (Alternative)
+
+For highest accuracy, use molecular graph representations with GNN models.
+
+When to Use This Approach
+
+ You have a large labeled dataset (5,000+ molecules)
+ You need very high accuracy (>85% per category)
+ You want to capture complex structure-odor relationships
+
+Recommended Architecture
+
+Message Passing Neural Network (MPNN):
+
+Atoms as nodes, bonds as edges
+Learn molecular representations end-to-end
+Predict multi-label odor categories
+
+Alternative: ChemBERTa or MolBERT pre-trained models with fine-tuning
+
+Training Configuration
+
+Batch size: 32
+Learning rate: 1e-4
+Optimizer: AdamW
+Data augmentation: SMILES enumeration, random atom ordering
+
+
+
+
+Roadmap Summary (Next 12 Months)
+
+Q1: Strategy 1 (expand database to 500+ molecules)
+Q2: Strategy 2 (improve feature engineering, add physicochemical descriptors)
+Q3~Q4: Strategy 3 (train ML classifier using Pyrfume dataset)
+
+
+
